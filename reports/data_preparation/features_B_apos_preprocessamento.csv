@@ -1,0 +1,129 @@
+feature
+cat__Marital status_1
+cat__Marital status_2
+cat__Marital status_4
+cat__Marital status_5
+cat__Marital status_infrequent_sklearn
+cat__Application mode_1
+cat__Application mode_5
+cat__Application mode_7
+cat__Application mode_10
+cat__Application mode_15
+cat__Application mode_16
+cat__Application mode_17
+cat__Application mode_18
+cat__Application mode_39
+cat__Application mode_42
+cat__Application mode_43
+cat__Application mode_44
+cat__Application mode_51
+cat__Application mode_53
+cat__Application mode_infrequent_sklearn
+cat__Course_33
+cat__Course_171
+cat__Course_8014
+cat__Course_9003
+cat__Course_9070
+cat__Course_9085
+cat__Course_9119
+cat__Course_9130
+cat__Course_9147
+cat__Course_9238
+cat__Course_9254
+cat__Course_9500
+cat__Course_9556
+cat__Course_9670
+cat__Course_9773
+cat__Course_9853
+cat__Course_9991
+cat__Previous qualification_1
+cat__Previous qualification_2
+cat__Previous qualification_3
+cat__Previous qualification_6
+cat__Previous qualification_12
+cat__Previous qualification_19
+cat__Previous qualification_39
+cat__Previous qualification_40
+cat__Previous qualification_42
+cat__Previous qualification_infrequent_sklearn
+cat__Nacionality_1
+cat__Nacionality_6
+cat__Nacionality_22
+cat__Nacionality_26
+cat__Nacionality_41
+cat__Nacionality_infrequent_sklearn
+cat__Mother's qualification_1
+cat__Mother's qualification_2
+cat__Mother's qualification_3
+cat__Mother's qualification_4
+cat__Mother's qualification_5
+cat__Mother's qualification_12
+cat__Mother's qualification_19
+cat__Mother's qualification_34
+cat__Mother's qualification_37
+cat__Mother's qualification_38
+cat__Mother's qualification_infrequent_sklearn
+cat__Father's qualification_1
+cat__Father's qualification_2
+cat__Father's qualification_3
+cat__Father's qualification_4
+cat__Father's qualification_5
+cat__Father's qualification_12
+cat__Father's qualification_19
+cat__Father's qualification_34
+cat__Father's qualification_37
+cat__Father's qualification_38
+cat__Father's qualification_39
+cat__Father's qualification_infrequent_sklearn
+cat__Mother's occupation_0
+cat__Mother's occupation_1
+cat__Mother's occupation_2
+cat__Mother's occupation_3
+cat__Mother's occupation_4
+cat__Mother's occupation_5
+cat__Mother's occupation_6
+cat__Mother's occupation_7
+cat__Mother's occupation_8
+cat__Mother's occupation_9
+cat__Mother's occupation_90
+cat__Mother's occupation_99
+cat__Mother's occupation_191
+cat__Mother's occupation_infrequent_sklearn
+cat__Father's occupation_0
+cat__Father's occupation_1
+cat__Father's occupation_2
+cat__Father's occupation_3
+cat__Father's occupation_4
+cat__Father's occupation_5
+cat__Father's occupation_6
+cat__Father's occupation_7
+cat__Father's occupation_8
+cat__Father's occupation_9
+cat__Father's occupation_10
+cat__Father's occupation_90
+cat__Father's occupation_99
+cat__Father's occupation_193
+cat__Father's occupation_infrequent_sklearn
+bin__Daytime/evening attendance
+bin__Displaced
+bin__Educational special needs
+bin__Gender
+bin__Debtor
+bin__Tuition fees up to date
+bin__Scholarship holder
+num__Application order
+num__Previous qualification (grade)
+num__Admission grade
+num__Age at enrollment
+num__Unemployment rate
+num__Inflation rate
+num__GDP
+num__Curricular units 1st sem (credited)
+num__Curricular units 1st sem (enrolled)
+num__Curricular units 1st sem (evaluations)
+num__Curricular units 1st sem (approved)
+num__Curricular units 1st sem (grade)
+num__Curricular units 1st sem (without evaluations)
+num__1st sem approval rate
+num__1st sem no grade
+num__1st sem no evaluations

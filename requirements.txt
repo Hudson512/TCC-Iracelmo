@@ -6,3 +6,4 @@ seaborn==0.13.2
 jupyter
 nbconvert==7.17.2
 ipykernel==7.4.0
+pytest

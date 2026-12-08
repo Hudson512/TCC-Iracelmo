@@ -19,10 +19,16 @@ Os dados não são versionados. Para reproduzir:
 ## Estrutura
 
 ```text
-notebooks/01_eda.ipynb   # Fase 1: análise exploratória
-docs/data-audit.md       # Conclusões da EDA, qualidade, leakage, atributos sensíveis
-reports/eda/             # Tabelas geradas pelo notebook
-reports/figures/         # Gráficos gerados pelo notebook
+notebooks/01_eda.ipynb              # Fase 1: análise exploratória
+notebooks/02_data_preparation.ipynb # Fase 2: preparação dos dados
+src/data/                           # carregamento, validação e split treino/teste
+src/features/                       # atributos por cenário e pipeline de pré-processamento
+tests/                              # testes (pytest)
+data/splits/split_indices.csv       # divisão treino/teste fixa (índices das linhas)
+docs/data-audit.md                  # conclusões da EDA
+docs/data-preparation.md            # Fase 2 explicada
+docs/fase3-explicacao.md            # plano da Fase 3 explicado
+reports/                            # tabelas e gráficos gerados pelos notebooks
 ```
 
 ## Como executar
@@ -30,13 +36,14 @@ reports/figures/         # Gráficos gerados pelo notebook
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cd notebooks && jupyter nbconvert --to notebook --execute --inplace 01_eda.ipynb
+python -m pytest
+cd notebooks && jupyter nbconvert --to notebook --execute --inplace 01_eda.ipynb 02_data_preparation.ipynb
 ```
 
 ## Estado
 
 - [x] Fase 1 — Auditoria e EDA
-- [ ] Fase 2 — Preparação dos dados (cenário B)
+- [x] Fase 2 — Preparação dos dados (cenário B; target binário + 3 classes complementar)
 - [ ] Fase 3 — Baselines e modelos
 - [ ] Fase 4 — Avaliação
 - [ ] Fase 5 — Explicabilidade e uso responsável

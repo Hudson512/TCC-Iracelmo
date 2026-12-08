@@ -1,0 +1,17 @@
+variavel,valor,n,% Dropout,% Graduate
+Daytime/evening attendance,0,483,42.9,41.6
+Daytime/evening attendance,1,3941,30.8,51.0
+Displaced,0,1998,37.6,44.3
+Displaced,1,2426,27.6,54.6
+Educational special needs,0,4373,32.1,50.0
+Educational special needs,1,51,33.3,45.1
+Debtor,0,3921,28.3,53.8
+Debtor,1,503,62.0,20.1
+Tuition fees up to date,0,528,86.6,5.5
+Tuition fees up to date,1,3896,24.7,56.0
+Gender,0,2868,25.1,57.9
+Gender,1,1556,45.1,35.2
+Scholarship holder,0,3325,38.7,41.3
+Scholarship holder,1,1099,12.2,76.0
+International,0,4314,32.2,50.0
+International,1,110,29.1,49.1

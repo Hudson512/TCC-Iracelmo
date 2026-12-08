@@ -1,0 +1,13 @@
+# Dados (descarregar da fonte oficial; ver README)
+data/raw/
+data/interim/
+data/processed/
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+# Segredos
+.env
+kaggle.json

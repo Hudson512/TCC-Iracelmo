@@ -1,0 +1,43 @@
+# TCC — Previsão do risco de abandono académico (componente de ML)
+
+Protótipo académico (INSUTEC, Eng. Informática e Sistemas de Informação) para apoiar responsáveis académicos na identificação de estudantes em risco de abandono. As previsões são **indicativas** e não substituem a decisão humana.
+
+## Dataset
+
+*Predict Students' Dropout and Academic Success* — Realinho, V., Vieira Martins, M., Machado, J., & Baptista, L. (2021). UCI Machine Learning Repository. DOI: [10.24432/C5MC89](https://doi.org/10.24432/C5MC89). Licença **CC BY 4.0**.
+
+Os dados não são versionados. Para reproduzir:
+
+1. Descarregar o ZIP em https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success
+2. Extrair `data.csv` para `data/raw/data.csv`
+3. SHA-256 da versão usada: `3ef126de5cefff26eb11fbb4237f1a1401cb64b488e2f1d598c23cedeb4c45ae`
+
+## Cenário de previsão
+
+**Cenário B — após o 1.º semestre** (decidido em 2026-12-08): só atributos de admissão/matrícula e do 1.º semestre. Os atributos do 2.º semestre ficam excluídos (data leakage).
+
+## Estrutura
+
+```text
+notebooks/01_eda.ipynb   # Fase 1: análise exploratória
+docs/data-audit.md       # Conclusões da EDA, qualidade, leakage, atributos sensíveis
+reports/eda/             # Tabelas geradas pelo notebook
+reports/figures/         # Gráficos gerados pelo notebook
+```
+
+## Como executar
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cd notebooks && jupyter nbconvert --to notebook --execute --inplace 01_eda.ipynb
+```
+
+## Estado
+
+- [x] Fase 1 — Auditoria e EDA
+- [ ] Fase 2 — Preparação dos dados (cenário B)
+- [ ] Fase 3 — Baselines e modelos
+- [ ] Fase 4 — Avaliação
+- [ ] Fase 5 — Explicabilidade e uso responsável
+- [ ] Fase 6 — Exportação e inferência

@@ -1,0 +1,94 @@
+{
+  "data_avaliacao": "2026-12-09",
+  "modelo": "LogisticRegression(class_weight=balanced, C=1.0)",
+  "calibracao": "sigmoid",
+  "conjunto_atributos": "B",
+  "n_atributos_entrada": 29,
+  "target": "1 = Dropout; 0 = Enrolled ou Graduate",
+  "limiar": 0.3386,
+  "regra_limiar": "maior limiar com recall >= 0.80 nas previsoes fora-do-fold do treino",
+  "n_treino": 3539,
+  "n_teste": 885,
+  "teste": {
+    "recall_dropout": {
+      "valor": 0.7782,
+      "ic95": [
+        0.7266,
+        0.8237
+      ]
+    },
+    "precision_dropout": {
+      "valor": 0.7441,
+      "ic95": [
+        0.6956,
+        0.7913
+      ]
+    },
+    "f1_dropout": {
+      "valor": 0.7608,
+      "ic95": [
+        0.718,
+        0.798
+      ]
+    },
+    "pr_auc": {
+      "valor": 0.8644,
+      "ic95": [
+        0.8296,
+        0.8939
+      ]
+    },
+    "roc_auc": {
+      "valor": 0.9046,
+      "ic95": [
+        0.8797,
+        0.9274
+      ]
+    },
+    "balanced_accuracy": {
+      "valor": 0.8259,
+      "ic95": [
+        0.796,
+        0.8536
+      ]
+    },
+    "brier": {
+      "valor": 0.1045,
+      "ic95": [
+        0.092,
+        0.1185
+      ]
+    },
+    "precision_at_recall80": {
+      "valor": 0.7261,
+      "ic95": [
+        0.6392,
+        0.7988
+      ]
+    }
+  },
+  "matriz_confusao_teste": {
+    "TP": 221,
+    "FN": 63,
+    "FP": 76,
+    "TN": 525
+  },
+  "brier_sem_calibracao_teste": 0.1149,
+  "sensibilidade_sem_financeiras": {
+    "calibracao": "sigmoid",
+    "limiar": 0.2816,
+    "recall_dropout": 0.7993,
+    "precision_dropout": 0.6696,
+    "f1_dropout": 0.7287,
+    "pr_auc": 0.828,
+    "roc_auc": 0.8889,
+    "balanced_accuracy": 0.8065,
+    "brier": 0.1179,
+    "precision_at_recall80": 0.6696
+  },
+  "versoes": {
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  }
+}

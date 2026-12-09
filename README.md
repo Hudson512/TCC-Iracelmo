@@ -27,6 +27,7 @@ notebooks/05_explainability_fairness.ipynb # Fase 5: explicabilidade e equidade
 src/models/export.py                # Fase 6: treina e exporta o modelo final
 src/inference/                      # validação da entrada e previsão (Predictor)
 artifacts/                          # model.joblib, feature_schema.json, model_metadata.json
+templates/lista_estudantes_template.xlsx # modelo do ficheiro Excel com a lista de estudantes
 src/models/                         # validação cruzada aninhada e métricas
 src/data/                           # carregamento, validação e split treino/teste
 src/features/                       # atributos por cenário e pipeline de pré-processamento

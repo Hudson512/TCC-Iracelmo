@@ -109,3 +109,23 @@ def test_metadata_coerente():
     assert meta["atributos_entrada"] == schema["ordem"]
     assert "Gender" not in schema["ordem"]
     assert not any("2nd sem" in c for c in schema["ordem"])
+
+
+TEMPLATE = ART.parent / "templates" / "lista_estudantes_template.xlsx"
+
+
+@needs
+@pytest.mark.skipif(not TEMPLATE.exists(), reason="template em falta")
+def test_template_excel_e_aceite(pred, tmp_path):
+    import openpyxl
+    from src.inference.predict import read_table
+    out = pred.predict(read_table(TEMPLATE))
+    assert out["resultados"][0]["id"] == "EXEMPLO-apagar"
+    # apagar a linha de exemplo e preencher a linha 3 deixa uma linha vazia no meio
+    wb = openpyxl.load_workbook(TEMPLATE); ws = wb["Estudantes"]
+    for c in range(1, ws.max_column + 1):
+        ws.cell(3, c, ws.cell(2, c).value); ws.cell(2, c).value = None
+    ws.cell(3, 1, "A1")
+    f = tmp_path / "t.xlsx"; wb.save(f)
+    out = pred.predict(read_table(f))
+    assert [r["id"] for r in out["resultados"]] == ["A1"]

@@ -65,6 +65,8 @@ def read_table(path: str | Path) -> list[dict]:
     else:
         df = pd.read_csv(path, sep=None, engine="python", encoding="utf-8-sig")
     df.columns = [str(c).strip() for c in df.columns]
+    df = df.dropna(how="all")  # linhas totalmente vazias (ex.: linha de exemplo apagada)
+    df = df.astype(object).where(df.notna(), None)
     return df.to_dict(orient="records")
 
 

@@ -23,6 +23,8 @@ Na linha de comandos, a partir de CSV ou Excel (uma linha por estudante, colunas
 python -m src.inference.predict estudantes.csv --output resultados.json
 ```
 
+**Template Excel:** `templates/lista_estudantes_template.xlsx` tem as colunas na ordem certa, validação de dados, uma linha de exemplo e instruções. Linhas totalmente vazias são ignoradas.
+
 O código de saída é 0 se correr bem e 2 se a entrada for inválida (os erros são escritos no *stderr*).
 
 Para refazer os artefactos a partir dos dados: `python -m src.models.export`.

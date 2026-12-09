@@ -1,0 +1,146 @@
+{
+  "versao_modelo": "1.0.0",
+  "data_treino": "2026-12-09",
+  "dataset": {
+    "nome": "Predict Students' Dropout and Academic Success",
+    "fonte": "UCI Machine Learning Repository",
+    "doi": "10.24432/C5MC89",
+    "licenca": "CC BY 4.0",
+    "sha256_csv": "3ef126de5cefff26eb11fbb4237f1a1401cb64b488e2f1d598c23cedeb4c45ae",
+    "n_treino": 3539,
+    "n_teste": 885
+  },
+  "target": {
+    "tipo": "binário",
+    "positivo": "1 = Dropout",
+    "negativo": "0 = Enrolled ou Graduate (não abandonou até ao fim da duração normal do curso)"
+  },
+  "cenario": "B: previsão no fim do 1.º semestre",
+  "atributos_entrada": [
+    "Application mode",
+    "Course",
+    "Previous qualification",
+    "Daytime/evening attendance",
+    "Displaced",
+    "Debtor",
+    "Tuition fees up to date",
+    "Scholarship holder",
+    "Application order",
+    "Previous qualification (grade)",
+    "Admission grade",
+    "Unemployment rate",
+    "Inflation rate",
+    "GDP",
+    "Curricular units 1st sem (credited)",
+    "Curricular units 1st sem (enrolled)",
+    "Curricular units 1st sem (evaluations)",
+    "Curricular units 1st sem (approved)",
+    "Curricular units 1st sem (grade)",
+    "Curricular units 1st sem (without evaluations)"
+  ],
+  "atributos_removidos": {
+    "Marital status": "atributo demográfico retirado por decisão de equidade (Fase 5)",
+    "Nacionality": "atributo demográfico retirado por decisão de equidade (Fase 5)",
+    "Mother's qualification": "atributo demográfico retirado por decisão de equidade (Fase 5)",
+    "Father's qualification": "atributo demográfico retirado por decisão de equidade (Fase 5)",
+    "Mother's occupation": "atributo demográfico retirado por decisão de equidade (Fase 5)",
+    "Father's occupation": "atributo demográfico retirado por decisão de equidade (Fase 5)",
+    "Educational special needs": "atributo demográfico retirado por decisão de equidade (Fase 5)",
+    "Gender": "atributo demográfico retirado por decisão de equidade (Fase 5)",
+    "Age at enrollment": "atributo demográfico retirado por decisão de equidade (Fase 5)",
+    "International": "redundante com Nacionality (correlação de Spearman = 1,0)",
+    "Curricular units 2nd sem (credited)": "2.º semestre: não disponível no momento da previsão (leakage)",
+    "Curricular units 2nd sem (enrolled)": "2.º semestre: não disponível no momento da previsão (leakage)",
+    "Curricular units 2nd sem (evaluations)": "2.º semestre: não disponível no momento da previsão (leakage)",
+    "Curricular units 2nd sem (approved)": "2.º semestre: não disponível no momento da previsão (leakage)",
+    "Curricular units 2nd sem (grade)": "2.º semestre: não disponível no momento da previsão (leakage)",
+    "Curricular units 2nd sem (without evaluations)": "2.º semestre: não disponível no momento da previsão (leakage)"
+  },
+  "preprocessamento": [
+    "indicadores do 1.º semestre (taxa de aprovação, sem nota, sem avaliações)",
+    "one-hot nas categóricas, categorias com < 10 estudantes no treino agrupadas",
+    "imputação (mediana / mais frequente)",
+    "normalização das numéricas"
+  ],
+  "modelo": "LogisticRegression(class_weight='balanced', C=1.0) + CalibratedClassifierCV(sigmoid, 5 folds)",
+  "limiar_sinalizacao": 0.3112,
+  "regra_limiar": "maior limiar com recall de Dropout >= 80 % nas previsões fora-do-fold do treino",
+  "metricas_teste": {
+    "recall_dropout": {
+      "valor": 0.7958,
+      "ic95": [
+        0.7446,
+        0.8414
+      ]
+    },
+    "precision_dropout": {
+      "valor": 0.7129,
+      "ic95": [
+        0.6624,
+        0.7628
+      ]
+    },
+    "f1_dropout": {
+      "valor": 0.7521,
+      "ic95": [
+        0.711,
+        0.7911
+      ]
+    },
+    "pr_auc": {
+      "valor": 0.8541,
+      "ic95": [
+        0.8184,
+        0.8852
+      ]
+    },
+    "roc_auc": {
+      "valor": 0.9009,
+      "ic95": [
+        0.8749,
+        0.9225
+      ]
+    },
+    "balanced_accuracy": {
+      "valor": 0.8222,
+      "ic95": [
+        0.7926,
+        0.8503
+      ]
+    },
+    "brier": {
+      "valor": 0.1084,
+      "ic95": [
+        0.0962,
+        0.1222
+      ]
+    },
+    "precision_at_recall80": {
+      "valor": 0.7125,
+      "ic95": [
+        0.647,
+        0.7708
+      ]
+    }
+  },
+  "matriz_confusao_teste": {
+    "TP": 226,
+    "FN": 58,
+    "FP": 91,
+    "TN": 510
+  },
+  "versoes": {
+    "python_sklearn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "joblib": "1.6.0"
+  },
+  "limitacoes": [
+    "Dados de uma única instituição portuguesa (2008-2019); reavaliar e recalibrar com dados da INSUTEC antes de uso real.",
+    "Momento de registo de propinas/devedor/bolseiro não documentado: possível leakage.",
+    "Sem validação temporal; a taxa de desemprego funciona como proxy do ano de entrada.",
+    "Recall menor para mulheres, estudantes mais novos e bolseiros (ver docs/limitations-and-responsible-use.md).",
+    "Factores explicativos são associações, não causas."
+  ],
+  "aviso": "Previsão indicativa baseada em dados históricos de outra instituição. Deve ser interpretada por um responsável académico e não constitui uma decisão."
+}

@@ -1,0 +1,143 @@
+{
+  "alto": {
+    "risco": 0.9824,
+    "aumentam_risco": [
+      {
+        "atributo": "Desempenho no 1.º semestre",
+        "contribuicao": 2.935,
+        "valor": "1 aprovadas de 6 inscritas; nota média 11.0"
+      },
+      {
+        "atributo": "Tuition fees up to date",
+        "contribuicao": 2.214,
+        "valor": 0
+      },
+      {
+        "atributo": "Mother's occupation",
+        "contribuicao": 0.343,
+        "valor": 90
+      },
+      {
+        "atributo": "Gender",
+        "contribuicao": 0.339,
+        "valor": 1
+      }
+    ],
+    "diminuem_risco": [
+      {
+        "atributo": "Course",
+        "contribuicao": -0.321,
+        "valor": 8014
+      },
+      {
+        "atributo": "Displaced",
+        "contribuicao": -0.231,
+        "valor": 0
+      },
+      {
+        "atributo": "Daytime/evening attendance",
+        "contribuicao": -0.213,
+        "valor": 0
+      },
+      {
+        "atributo": "Father's occupation",
+        "contribuicao": -0.14,
+        "valor": 5
+      }
+    ]
+  },
+  "medio": {
+    "risco": 0.5008,
+    "aumentam_risco": [
+      {
+        "atributo": "Mother's occupation",
+        "contribuicao": 1.119,
+        "valor": 0
+      },
+      {
+        "atributo": "Mother's qualification",
+        "contribuicao": 0.883,
+        "valor": 34
+      },
+      {
+        "atributo": "Father's qualification",
+        "contribuicao": 0.602,
+        "valor": 34
+      },
+      {
+        "atributo": "Age at enrollment",
+        "contribuicao": 0.483,
+        "valor": 41
+      }
+    ],
+    "diminuem_risco": [
+      {
+        "atributo": "Unemployment rate",
+        "contribuicao": -0.582,
+        "valor": 7.6
+      },
+      {
+        "atributo": "Desempenho no 1.º semestre",
+        "contribuicao": -0.465,
+        "valor": "5 aprovadas de 6 inscritas; nota média 11.8"
+      },
+      {
+        "atributo": "Course",
+        "contribuicao": -0.321,
+        "valor": 8014
+      },
+      {
+        "atributo": "Tuition fees up to date",
+        "contribuicao": -0.297,
+        "valor": 1
+      }
+    ]
+  },
+  "baixo": {
+    "risco": 0.053,
+    "aumentam_risco": [
+      {
+        "atributo": "Displaced",
+        "contribuicao": 0.19,
+        "valor": 1
+      },
+      {
+        "atributo": "Scholarship holder",
+        "contribuicao": 0.114,
+        "valor": 0
+      },
+      {
+        "atributo": "Previous qualification (grade)",
+        "contribuicao": 0.083,
+        "valor": 150.0
+      },
+      {
+        "atributo": "Inflation rate",
+        "contribuicao": 0.075,
+        "valor": -0.8
+      }
+    ],
+    "diminuem_risco": [
+      {
+        "atributo": "Desempenho no 1.º semestre",
+        "contribuicao": -0.666,
+        "valor": "5 aprovadas de 6 inscritas; nota média 13.0"
+      },
+      {
+        "atributo": "Course",
+        "contribuicao": -0.321,
+        "valor": 8014
+      },
+      {
+        "atributo": "Unemployment rate",
+        "contribuicao": -0.319,
+        "valor": 9.4
+      },
+      {
+        "atributo": "Tuition fees up to date",
+        "contribuicao": -0.297,
+        "valor": 1
+      }
+    ]
+  }
+}

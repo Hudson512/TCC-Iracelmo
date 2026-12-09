@@ -1,0 +1,9 @@
+,B (limiar 0.339),B sem demográficos (limiar 0.311)
+recall_dropout,0.778,0.796
+precision_dropout,0.744,0.713
+f1_dropout,0.761,0.752
+pr_auc,0.864,0.854
+roc_auc,0.905,0.901
+balanced_accuracy,0.826,0.822
+brier,0.105,0.108
+precision_at_recall80,0.726,0.712

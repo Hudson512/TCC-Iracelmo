@@ -80,10 +80,20 @@ FEATURE_SETS = {
     # Cenário B sem as variáveis financeiras de data incerta
     "B_sem_financeiras": {"categorical": CATEGORICAL, "binary": BINARY_ADMISSION,
                           "numeric": NUMERIC_ADMISSION + FIRST_SEM, "first_sem": True},
+    # Cenário B sem atributos demográficos (Fase 5, análise de equidade)
+    "B_sem_demograficos": {"categorical": ["Application mode", "Course", "Previous qualification"],
+                           "binary": ["Daytime/evening attendance", "Displaced"] + FINANCIAL,
+                           "numeric": [c for c in NUMERIC_ADMISSION if c != "Age at enrollment"] + FIRST_SEM,
+                           "first_sem": True},
     # Cenário A (só admissão), apenas para comparação
     "A": {"categorical": CATEGORICAL, "binary": BINARY_ADMISSION + FINANCIAL,
           "numeric": NUMERIC_ADMISSION, "first_sem": False},
 }
+
+
+DEMOGRAPHIC = ["Gender", "Age at enrollment", "Marital status", "Nacionality",
+               "Educational special needs", "Mother's qualification", "Father's qualification",
+               "Mother's occupation", "Father's occupation"]
 
 
 def input_columns(feature_set: str) -> list[str]:

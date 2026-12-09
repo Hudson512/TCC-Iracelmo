@@ -1,0 +1,3 @@
+grupo,n,n_dropout,% dropout real,% risco médio previsto,% sinalizados,recall,recall_ic95,taxa_falsos_alarmes,precision,brier,nota
+masculino,315,145,46.0,41.2,48.6,0.848,0.79–0.90,0.176,0.804,0.128,
+feminino,570,139,24.4,27.4,28.8,0.741,0.67–0.81,0.142,0.628,0.098,

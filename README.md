@@ -21,6 +21,8 @@ Os dados não são versionados. Para reproduzir:
 ```text
 notebooks/01_eda.ipynb              # Fase 1: análise exploratória
 notebooks/02_data_preparation.ipynb # Fase 2: preparação dos dados
+notebooks/03_model_training.ipynb   # Fase 3: treino e comparação de modelos
+src/models/                         # validação cruzada aninhada e métricas
 src/data/                           # carregamento, validação e split treino/teste
 src/features/                       # atributos por cenário e pipeline de pré-processamento
 tests/                              # testes (pytest)
@@ -28,6 +30,8 @@ data/splits/split_indices.csv       # divisão treino/teste fixa (índices das l
 docs/data-audit.md                  # conclusões da EDA
 docs/data-preparation.md            # Fase 2 explicada
 docs/fase3-explicacao.md            # plano da Fase 3 explicado
+docs/model-selection.md             # resultados da Fase 3 e modelo candidato
+reports/model-comparison.csv        # tabela de comparação de modelos
 reports/                            # tabelas e gráficos gerados pelos notebooks
 ```
 
@@ -37,14 +41,14 @@ reports/                            # tabelas e gráficos gerados pelos notebook
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python -m pytest
-cd notebooks && jupyter nbconvert --to notebook --execute --inplace 01_eda.ipynb 02_data_preparation.ipynb
+cd notebooks && jupyter nbconvert --to notebook --execute --inplace 01_eda.ipynb 02_data_preparation.ipynb 03_model_training.ipynb
 ```
 
 ## Estado
 
 - [x] Fase 1 — Auditoria e EDA
 - [x] Fase 2 — Preparação dos dados (cenário B; target binário + 3 classes complementar)
-- [ ] Fase 3 — Baselines e modelos
+- [x] Fase 3 — Baselines e modelos (candidato: Regressão Logística, B sem financeiras)
 - [ ] Fase 4 — Avaliação
 - [ ] Fase 5 — Explicabilidade e uso responsável
 - [ ] Fase 6 — Exportação e inferência

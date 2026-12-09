@@ -31,6 +31,7 @@ docs/data-audit.md                  # conclusões da EDA
 docs/data-preparation.md            # Fase 2 explicada
 docs/fase3-explicacao.md            # plano da Fase 3 explicado
 docs/model-selection.md             # resultados da Fase 3 e modelo candidato
+docs/fase4-explicacao.md            # plano da Fase 4 explicado
 reports/model-comparison.csv        # tabela de comparação de modelos
 reports/                            # tabelas e gráficos gerados pelos notebooks
 ```

@@ -48,7 +48,7 @@ cd notebooks && jupyter nbconvert --to notebook --execute --inplace 01_eda.ipynb
 
 - [x] Fase 1 — Auditoria e EDA
 - [x] Fase 2 — Preparação dos dados (cenário B; target binário + 3 classes complementar)
-- [x] Fase 3 — Baselines e modelos (candidato: Regressão Logística, B sem financeiras)
+- [x] Fase 3 — Baselines e modelos (candidato: Regressão Logística, cenário B com financeiras)
 - [ ] Fase 4 — Avaliação
 - [ ] Fase 5 — Explicabilidade e uso responsável
 - [ ] Fase 6 — Exportação e inferência

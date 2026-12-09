@@ -65,28 +65,32 @@ No modelo B, `Tuition fees up to date` é das variáveis com mais peso de todo o
 
 O critério 2 diz para preferir o modelo sem financeiras se for "só um pouco pior". A diferença encontrada é **moderada, não pequena**: são cerca de 15 falsos alarmes a mais por cada 80 Dropouts apanhados.
 
-Mesmo assim, recomendo o modelo **sem financeiras** como candidato principal. Há três razões:
+A recomendação técnica inicial foi o modelo **sem financeiras**. Há três razões:
 - O dataset não diz **quando** estas variáveis foram registadas. Se foram registadas no fim do percurso, um estudante que já abandonou deixa de pagar propinas, e parte do ganho é **leakage**: o modelo estaria a ver o abandono, não a antecipá-lo. Nesse caso, a vantagem de 0,04 seria ilusória.
 - É uma escolha fácil de defender no TCC: usamos só informação de que temos a certeza de estar disponível.
 - Evita basear a previsão na situação financeira do estudante, um atributo sensível.
 
-O modelo **com** financeiras fica documentado como referência. Se a orientadora (ou a INSUTEC) confirmar que o estado das propinas no fim do 1.º semestre é conhecido e fiável, pode passar a principal.
+A decisão final foi seguir **com** financeiras (ver secção 4), com o pressuposto documentado.
 
-## 4. Candidato que segue para a Fase 4
+## 4. Decisão e candidato que segue para a Fase 4
+
+**Decisão do Hudson (2026-12-09): seguir com as variáveis financeiras** (conjunto B completo), pelo melhor desempenho.
 
 | | |
 |---|---|
 | Modelo | Regressão Logística, `class_weight="balanced"`, `C=1.0` (escolhido em todos os folds) |
-| Atributos | cenário B **sem financeiras**: 26 colunas de entrada, 125 depois do pré-processamento |
+| Atributos | cenário B **completo**: 29 colunas de entrada, 128 depois do pré-processamento |
 | Target | binário: 1 = Dropout |
-| Desempenho esperado (CV) | PR-AUC 0,82 · ROC-AUC 0,88 · recall 0,77 e precision 0,68 com limiar 0,5 |
-| Referência | a mesma Regressão Logística com o conjunto B completo (PR-AUC 0,86) |
+| Desempenho esperado (CV) | PR-AUC 0,86 · ROC-AUC 0,90 · recall 0,81 e precision 0,74 com limiar 0,5 |
+| Referência | a mesma Regressão Logística sem financeiras (PR-AUC 0,82), reportada como análise de sensibilidade |
+
+**Condição a documentar no TCC:** esta escolha assume que o estado das propinas, a condição de devedor e a de bolseiro são conhecidos no fim do 1.º semestre. O dataset não documenta quando foram registados. Deve ficar escrito como pressuposto e limitação, e convém confirmá-lo com a orientadora. O resultado sem financeiras serve para mostrar quanto do desempenho depende deste pressuposto.
 
 Na Fase 4 este modelo é avaliado **uma única vez** no conjunto de teste. Aí escolhemos o limiar de decisão (provavelmente abaixo de 0,5, para dar prioridade ao recall, conforme o critério 1) e verificamos a calibração das probabilidades.
 
 ## 5. Sobre os pesos da Regressão Logística
 
-O gráfico `reports/figures/07_coeficientes_logreg.png` mostra os 20 maiores pesos do modelo candidato. O atributo com mais peso é *unidades aprovadas no 1.º semestre*: mais aprovações estão associadas a menor risco. Alguns cursos e alguns modos de candidatura aparecem associados a risco maior.
+O gráfico `reports/figures/07_coeficientes_logreg.png` mostra os 20 maiores pesos do modelo sem financeiras; os pesos do modelo B completo estão em `reports/model_training/coeficientes_logreg.csv`. O atributo com mais peso é *unidades aprovadas no 1.º semestre*: mais aprovações estão associadas a menor risco. Alguns cursos e alguns modos de candidatura aparecem associados a risco maior.
 
 Cuidados na leitura:
 - São **associações, não causas**.

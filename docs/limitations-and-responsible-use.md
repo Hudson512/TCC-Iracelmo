@@ -114,5 +114,5 @@ O mesmo modelo foi treinado **sem** género, idade, estado civil, nacionalidade,
 
 ## 7. Decisões em aberto
 
-1. Retirar os atributos demográficos do modelo final? (Recomendado: sim. A perda é pequena e o modelo fica mais defensável.)
+1. ~~Retirar os atributos demográficos do modelo final?~~ **Decidido (Hudson, 2026-12-09): sim.** O modelo exportado na Fase 6 é a Regressão Logística calibrada (sigmoid) com o conjunto `B_sem_demograficos` e limiar 0,311 (escolhido no treino). No teste: PR-AUC 0,854, recall 0,796, precision 0,713. Nota de transparência: esta decisão foi tomada depois de ver os resultados no teste das duas versões. Como a escolha não se baseou em ganhar desempenho (a versão escolhida é ligeiramente pior), o risco de optimismo é baixo, mas deve ser mencionado no TCC.
 2. Como tratar a diferença de recall entre grupos: documentar e mitigar com as regras da secção 6 (recomendado), ou testar limiares diferentes por grupo. Esta segunda opção é tecnicamente possível, mas usaria directamente atributos sensíveis para decidir, o que levanta outros problemas.

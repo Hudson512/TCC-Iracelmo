@@ -1,0 +1,9 @@
+# Dependências mínimas para servir o modelo (imagem Docker da API).
+# scikit-learn TEM de ser a mesma versão do treino (1.9.1): o model.joblib não é garantido entre versões.
+joblib==1.6.0
+pandas==3.0.5
+numpy==2.5.3
+scikit-learn==1.9.1
+openpyxl
+fastapi==0.166.0
+uvicorn[standard]==0.56.0

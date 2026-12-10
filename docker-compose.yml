@@ -1,0 +1,13 @@
+# API de inferência do modelo de risco de abandono.
+# Arrancar:  docker compose up --build    → http://localhost:8000/docs
+services:
+  api:
+    build: .
+    image: risco-abandono-api:1.0.0
+    ports:
+      - "8000:8000"
+    environment:
+      # Origens do frontend autorizadas a chamar a API (separadas por vírgulas).
+      CORS_ORIGINS: "http://localhost:3000"
+      MAX_STUDENTS: "5000"
+    restart: unless-stopped

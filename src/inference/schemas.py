@@ -22,7 +22,7 @@ DESCRIPTIONS = {
     "Debtor": "Devedor: 1 = sim, 0 = não",
     "Tuition fees up to date": "Propinas em dia: 1 = sim, 0 = não",
     "Scholarship holder": "Bolseiro: 1 = sim, 0 = não",
-    "Application order": "Ordem de preferência da candidatura (0 = 1.ª opção ... 9)",
+    "Application order": "Ordem de preferência da candidatura (1 = 1.ª opção, 2 = 2.ª opção ... ; no treino quase sempre entre 1 e 6)",
     "Previous qualification (grade)": "Nota da habilitação anterior (0-200)",
     "Admission grade": "Nota de admissão (0-200)",
     "Unemployment rate": "Taxa de desemprego no ano de entrada (%)",

@@ -44,6 +44,8 @@ docs/fase5-explicacao.md            # plano da Fase 5 explicado
 docs/limitations-and-responsible-use.md # Fase 5: factores, equidade, limitações e uso responsável
 docs/fase6-explicacao.md            # plano da Fase 6 explicado
 docs/integration-contract.md        # contrato de integração com a aplicação web
+api/main.py                         # API FastAPI de inferência (ver docs/api.md)
+Dockerfile, docker-compose.yml      # imagem Docker da API
 reports/model-comparison.csv        # tabela de comparação de modelos
 reports/                            # tabelas e gráficos gerados pelos notebooks
 ```
@@ -69,3 +71,11 @@ python -m src.inference.predict estudantes.csv --output resultados.json
 - [x] Fase 4 — Avaliação (teste: recall 0,78, precision 0,74, PR-AUC 0,86, calibrado)
 - [x] Fase 5 — Explicabilidade e uso responsável
 - [x] Fase 6 — Exportação e inferência (modelo v1.0.0, sem atributos demográficos)
+
+## API de inferência (Docker)
+
+```bash
+docker compose up --build   # http://localhost:8000/docs
+```
+
+Detalhes em `docs/api.md`.

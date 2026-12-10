@@ -160,7 +160,7 @@
         0.0,
         9.0
       ],
-      "descricao": "Ordem de preferência da candidatura (0 = 1.ª opção ... 9)"
+      "descricao": "Ordem de preferência da candidatura (1 = 1.ª opção, 2 = 2.ª opção ... ; no treino quase sempre entre 1 e 6)"
     },
     "Previous qualification (grade)": {
       "tipo": "numerico",

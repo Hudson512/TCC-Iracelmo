@@ -43,7 +43,7 @@ Cada estudante é um objecto com estes campos. Os nomes são os do dataset UCI e
 | `Debtor` | binario | 0 ou 1 | Devedor: 1 = sim, 0 = não |
 | `Tuition fees up to date` | binario | 0 ou 1 | Propinas em dia: 1 = sim, 0 = não |
 | `Scholarship holder` | binario | 0 ou 1 | Bolseiro: 1 = sim, 0 = não |
-| `Application order` | numerico | int, 0 a 9 | Ordem de preferência da candidatura (0 = 1.ª opção ... 9) |
+| `Application order` | numerico | int, 0 a 9 | Ordem de preferência da candidatura (1 = 1.ª opção, 2 = 2.ª opção ... ; no treino quase sempre entre 1 e 6) |
 | `Previous qualification (grade)` | numerico | float, 0 a 200 | Nota da habilitação anterior (0-200) |
 | `Admission grade` | numerico | float, 0 a 200 | Nota de admissão (0-200) |
 | `Unemployment rate` | numerico | float, 0 a 100 | Taxa de desemprego no ano de entrada (%) |

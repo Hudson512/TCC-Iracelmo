@@ -1,0 +1,4 @@
+conjunto,colunas_entrada,colunas_apos_preprocessamento,nulos_treino,nulos_teste
+B,29,128,0,0
+B_sem_financeiras,26,125,0,0
+A,23,119,0,0

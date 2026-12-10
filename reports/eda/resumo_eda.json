@@ -1,0 +1,25 @@
+{
+  "linhas": 4424,
+  "atributos": 36,
+  "nulos": 0,
+  "duplicados": 0,
+  "duplicados_so_atributos": 0,
+  "classes": {
+    "Dropout": 1421,
+    "Enrolled": 794,
+    "Graduate": 2209
+  },
+  "top10_mutual_info": {
+    "Curricular units 2nd sem (approved)": 0.3161,
+    "Curricular units 1st sem (approved)": 0.247,
+    "Curricular units 2nd sem (grade)": 0.2358,
+    "Curricular units 1st sem (grade)": 0.1877,
+    "Curricular units 2nd sem (evaluations)": 0.0964,
+    "Tuition fees up to date": 0.0918,
+    "Curricular units 1st sem (evaluations)": 0.0858,
+    "Course": 0.0665,
+    "Age at enrollment": 0.0575,
+    "Application mode": 0.0522
+  },
+  "pares_rho_ge_0.7": 6
+}

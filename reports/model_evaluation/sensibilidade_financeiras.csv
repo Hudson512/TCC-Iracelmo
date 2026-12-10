@@ -1,0 +1,9 @@
+,B com financeiras (limiar 0.339),B sem financeiras (limiar 0.282)
+recall_dropout,0.778,0.799
+precision_dropout,0.744,0.67
+f1_dropout,0.761,0.729
+pr_auc,0.864,0.828
+roc_auc,0.905,0.889
+balanced_accuracy,0.826,0.806
+brier,0.105,0.118
+precision_at_recall80,0.726,0.67

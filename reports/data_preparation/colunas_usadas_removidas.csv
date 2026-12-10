@@ -1,0 +1,37 @@
+coluna,tipo,decisão,sensível
+Marital status,categorical,"usado em: B, B_sem_financeiras, A",True
+Application mode,categorical,"usado em: B, B_sem_financeiras, A",False
+Application order,numeric,"usado em: B, B_sem_financeiras, A",False
+Course,categorical,"usado em: B, B_sem_financeiras, A",False
+Daytime/evening attendance,binary,"usado em: B, B_sem_financeiras, A",False
+Previous qualification,categorical,"usado em: B, B_sem_financeiras, A",False
+Previous qualification (grade),numeric,"usado em: B, B_sem_financeiras, A",False
+Nacionality,categorical,"usado em: B, B_sem_financeiras, A",True
+Mother's qualification,categorical,"usado em: B, B_sem_financeiras, A",True
+Father's qualification,categorical,"usado em: B, B_sem_financeiras, A",True
+Mother's occupation,categorical,"usado em: B, B_sem_financeiras, A",True
+Father's occupation,categorical,"usado em: B, B_sem_financeiras, A",True
+Admission grade,numeric,"usado em: B, B_sem_financeiras, A",False
+Displaced,binary,"usado em: B, B_sem_financeiras, A",True
+Educational special needs,binary,"usado em: B, B_sem_financeiras, A",True
+Debtor,binary,"usado em: B, A",True
+Tuition fees up to date,binary,"usado em: B, A",False
+Gender,binary,"usado em: B, B_sem_financeiras, A",True
+Scholarship holder,binary,"usado em: B, A",True
+Age at enrollment,numeric,"usado em: B, B_sem_financeiras, A",True
+International,-,"redundante com Nacionality (correlação de Spearman = 1,0)",False
+Curricular units 1st sem (credited),numeric,"usado em: B, B_sem_financeiras",False
+Curricular units 1st sem (enrolled),numeric,"usado em: B, B_sem_financeiras",False
+Curricular units 1st sem (evaluations),numeric,"usado em: B, B_sem_financeiras",False
+Curricular units 1st sem (approved),numeric,"usado em: B, B_sem_financeiras",False
+Curricular units 1st sem (grade),numeric,"usado em: B, B_sem_financeiras",False
+Curricular units 1st sem (without evaluations),numeric,"usado em: B, B_sem_financeiras",False
+Curricular units 2nd sem (credited),-,2.º semestre: não disponível no momento da previsão (leakage),False
+Curricular units 2nd sem (enrolled),-,2.º semestre: não disponível no momento da previsão (leakage),False
+Curricular units 2nd sem (evaluations),-,2.º semestre: não disponível no momento da previsão (leakage),False
+Curricular units 2nd sem (approved),-,2.º semestre: não disponível no momento da previsão (leakage),False
+Curricular units 2nd sem (grade),-,2.º semestre: não disponível no momento da previsão (leakage),False
+Curricular units 2nd sem (without evaluations),-,2.º semestre: não disponível no momento da previsão (leakage),False
+Unemployment rate,numeric,"usado em: B, B_sem_financeiras, A",False
+Inflation rate,numeric,"usado em: B, B_sem_financeiras, A",False
+GDP,numeric,"usado em: B, B_sem_financeiras, A",False

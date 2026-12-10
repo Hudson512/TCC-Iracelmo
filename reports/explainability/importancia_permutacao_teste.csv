@@ -1,0 +1,25 @@
+factor,queda_media,queda_std
+Desempenho no 1.º semestre,0.344,0.0171
+Tuition fees up to date,0.0721,0.0098
+Course,0.0198,0.0036
+Unemployment rate,0.0125,0.0033
+Gender,0.0082,0.0021
+Age at enrollment,0.0078,0.0017
+Application mode,0.0066,0.0029
+Father's occupation,0.0065,0.0027
+Mother's qualification,0.0059,0.0022
+Debtor,0.0054,0.0017
+Scholarship holder,0.0045,0.0013
+Displaced,0.0019,0.0024
+Mother's occupation,0.0016,0.0016
+GDP,0.0014,0.0012
+Marital status,0.001,0.0007
+Previous qualification (grade),0.0007,0.0006
+Father's qualification,0.0007,0.0012
+Application order,0.0006,0.0004
+Daytime/evening attendance,0.0004,0.0005
+Inflation rate,0.0001,0.0004
+Educational special needs,0.0,0.0
+Admission grade,-0.0,0.0002
+Previous qualification,-0.0,0.0012
+Nacionality,-0.0002,0.0007

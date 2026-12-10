@@ -1,0 +1,301 @@
+{
+  "versao_esquema": "1.0",
+  "campo_identificador_opcional": "id",
+  "ordem": [
+    "Application mode",
+    "Course",
+    "Previous qualification",
+    "Daytime/evening attendance",
+    "Displaced",
+    "Debtor",
+    "Tuition fees up to date",
+    "Scholarship holder",
+    "Application order",
+    "Previous qualification (grade)",
+    "Admission grade",
+    "Unemployment rate",
+    "Inflation rate",
+    "GDP",
+    "Curricular units 1st sem (credited)",
+    "Curricular units 1st sem (enrolled)",
+    "Curricular units 1st sem (evaluations)",
+    "Curricular units 1st sem (approved)",
+    "Curricular units 1st sem (grade)",
+    "Curricular units 1st sem (without evaluations)"
+  ],
+  "campos": {
+    "Application mode": {
+      "tipo": "categorico",
+      "dtype": "int",
+      "obrigatorio": true,
+      "categorias_conhecidas": [
+        1,
+        2,
+        5,
+        7,
+        10,
+        15,
+        16,
+        17,
+        18,
+        26,
+        27,
+        39,
+        42,
+        43,
+        44,
+        51,
+        53,
+        57
+      ],
+      "descricao": "Modo de candidatura (código da ficha UCI)"
+    },
+    "Course": {
+      "tipo": "categorico",
+      "dtype": "int",
+      "obrigatorio": true,
+      "categorias_conhecidas": [
+        33,
+        171,
+        8014,
+        9003,
+        9070,
+        9085,
+        9119,
+        9130,
+        9147,
+        9238,
+        9254,
+        9500,
+        9556,
+        9670,
+        9773,
+        9853,
+        9991
+      ],
+      "descricao": "Curso (código da ficha UCI)"
+    },
+    "Previous qualification": {
+      "tipo": "categorico",
+      "dtype": "int",
+      "obrigatorio": true,
+      "categorias_conhecidas": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        12,
+        14,
+        15,
+        19,
+        38,
+        39,
+        40,
+        42,
+        43
+      ],
+      "descricao": "Habilitação anterior (código da ficha UCI)"
+    },
+    "Daytime/evening attendance": {
+      "tipo": "binario",
+      "dtype": "int",
+      "valores": [
+        0,
+        1
+      ],
+      "obrigatorio": true,
+      "descricao": "Regime: 1 = diurno, 0 = pós-laboral"
+    },
+    "Displaced": {
+      "tipo": "binario",
+      "dtype": "int",
+      "valores": [
+        0,
+        1
+      ],
+      "obrigatorio": true,
+      "descricao": "Deslocado da residência: 1 = sim, 0 = não"
+    },
+    "Debtor": {
+      "tipo": "binario",
+      "dtype": "int",
+      "valores": [
+        0,
+        1
+      ],
+      "obrigatorio": true,
+      "descricao": "Devedor: 1 = sim, 0 = não"
+    },
+    "Tuition fees up to date": {
+      "tipo": "binario",
+      "dtype": "int",
+      "valores": [
+        0,
+        1
+      ],
+      "obrigatorio": true,
+      "descricao": "Propinas em dia: 1 = sim, 0 = não"
+    },
+    "Scholarship holder": {
+      "tipo": "binario",
+      "dtype": "int",
+      "valores": [
+        0,
+        1
+      ],
+      "obrigatorio": true,
+      "descricao": "Bolseiro: 1 = sim, 0 = não"
+    },
+    "Application order": {
+      "tipo": "numerico",
+      "dtype": "int",
+      "min": 0,
+      "max": 9,
+      "obrigatorio": true,
+      "intervalo_no_treino": [
+        0.0,
+        9.0
+      ],
+      "descricao": "Ordem de preferência da candidatura (0 = 1.ª opção ... 9)"
+    },
+    "Previous qualification (grade)": {
+      "tipo": "numerico",
+      "dtype": "float",
+      "min": 0,
+      "max": 200,
+      "obrigatorio": true,
+      "intervalo_no_treino": [
+        95.0,
+        190.0
+      ],
+      "descricao": "Nota da habilitação anterior (0-200)"
+    },
+    "Admission grade": {
+      "tipo": "numerico",
+      "dtype": "float",
+      "min": 0,
+      "max": 200,
+      "obrigatorio": true,
+      "intervalo_no_treino": [
+        95.0,
+        190.0
+      ],
+      "descricao": "Nota de admissão (0-200)"
+    },
+    "Unemployment rate": {
+      "tipo": "numerico",
+      "dtype": "float",
+      "min": 0,
+      "max": 100,
+      "obrigatorio": true,
+      "intervalo_no_treino": [
+        7.6,
+        16.2
+      ],
+      "descricao": "Taxa de desemprego no ano de entrada (%)"
+    },
+    "Inflation rate": {
+      "tipo": "numerico",
+      "dtype": "float",
+      "min": -50,
+      "max": 100,
+      "obrigatorio": true,
+      "intervalo_no_treino": [
+        -0.8,
+        3.7
+      ],
+      "descricao": "Taxa de inflação no ano de entrada (%)"
+    },
+    "GDP": {
+      "tipo": "numerico",
+      "dtype": "float",
+      "min": -50,
+      "max": 50,
+      "obrigatorio": true,
+      "intervalo_no_treino": [
+        -4.06,
+        3.51
+      ],
+      "descricao": "Variação do PIB no ano de entrada (%)"
+    },
+    "Curricular units 1st sem (credited)": {
+      "tipo": "numerico",
+      "dtype": "int",
+      "min": 0,
+      "max": 60,
+      "obrigatorio": true,
+      "intervalo_no_treino": [
+        0.0,
+        20.0
+      ],
+      "descricao": "Unidades curriculares creditadas no 1.º semestre"
+    },
+    "Curricular units 1st sem (enrolled)": {
+      "tipo": "numerico",
+      "dtype": "int",
+      "min": 0,
+      "max": 60,
+      "obrigatorio": true,
+      "intervalo_no_treino": [
+        0.0,
+        26.0
+      ],
+      "descricao": "Unidades curriculares inscritas no 1.º semestre"
+    },
+    "Curricular units 1st sem (evaluations)": {
+      "tipo": "numerico",
+      "dtype": "int",
+      "min": 0,
+      "max": 120,
+      "obrigatorio": true,
+      "intervalo_no_treino": [
+        0.0,
+        45.0
+      ],
+      "descricao": "Avaliações realizadas no 1.º semestre"
+    },
+    "Curricular units 1st sem (approved)": {
+      "tipo": "numerico",
+      "dtype": "int",
+      "min": 0,
+      "max": 60,
+      "obrigatorio": true,
+      "intervalo_no_treino": [
+        0.0,
+        26.0
+      ],
+      "descricao": "Unidades curriculares aprovadas no 1.º semestre"
+    },
+    "Curricular units 1st sem (grade)": {
+      "tipo": "numerico",
+      "dtype": "float",
+      "min": 0,
+      "max": 20,
+      "obrigatorio": true,
+      "intervalo_no_treino": [
+        0.0,
+        18.875
+      ],
+      "descricao": "Nota média das unidades aprovadas no 1.º semestre (0-20; 0 = sem aprovações)"
+    },
+    "Curricular units 1st sem (without evaluations)": {
+      "tipo": "numerico",
+      "dtype": "int",
+      "min": 0,
+      "max": 60,
+      "obrigatorio": true,
+      "intervalo_no_treino": [
+        0.0,
+        12.0
+      ],
+      "descricao": "Unidades sem avaliação no 1.º semestre"
+    }
+  },
+  "regras": [
+    "Curricular units 1st sem (approved) <= Curricular units 1st sem (enrolled)"
+  ]
+}

@@ -19,10 +19,33 @@ Os dados não são versionados. Para reproduzir:
 ## Estrutura
 
 ```text
-notebooks/01_eda.ipynb   # Fase 1: análise exploratória
-docs/data-audit.md       # Conclusões da EDA, qualidade, leakage, atributos sensíveis
-reports/eda/             # Tabelas geradas pelo notebook
-reports/figures/         # Gráficos gerados pelo notebook
+notebooks/01_eda.ipynb              # Fase 1: análise exploratória
+notebooks/02_data_preparation.ipynb # Fase 2: preparação dos dados
+notebooks/03_model_training.ipynb   # Fase 3: treino e comparação de modelos
+notebooks/04_model_evaluation.ipynb # Fase 4: avaliação final no teste
+notebooks/05_explainability_fairness.ipynb # Fase 5: explicabilidade e equidade
+src/models/export.py                # Fase 6: treina e exporta o modelo final
+src/inference/                      # validação da entrada e previsão (Predictor)
+artifacts/                          # model.joblib, feature_schema.json, model_metadata.json
+templates/lista_estudantes_template.xlsx # modelo do ficheiro Excel com a lista de estudantes
+src/models/                         # validação cruzada aninhada e métricas
+src/data/                           # carregamento, validação e split treino/teste
+src/features/                       # atributos por cenário e pipeline de pré-processamento
+tests/                              # testes (pytest)
+data/splits/split_indices.csv       # divisão treino/teste fixa (índices das linhas)
+docs/data-audit.md                  # conclusões da EDA
+docs/data-preparation.md            # Fase 2 explicada
+docs/fase3-explicacao.md            # plano da Fase 3 explicado
+docs/model-selection.md             # resultados da Fase 3 e modelo candidato
+docs/fase4-explicacao.md            # plano da Fase 4 explicado
+docs/model-evaluation.md            # resultados da Fase 4
+reports/final_metrics.json          # métricas finais no teste
+docs/fase5-explicacao.md            # plano da Fase 5 explicado
+docs/limitations-and-responsible-use.md # Fase 5: factores, equidade, limitações e uso responsável
+docs/fase6-explicacao.md            # plano da Fase 6 explicado
+docs/integration-contract.md        # contrato de integração com a aplicação web
+reports/model-comparison.csv        # tabela de comparação de modelos
+reports/                            # tabelas e gráficos gerados pelos notebooks
 ```
 
 ## Como executar
@@ -30,14 +53,19 @@ reports/figures/         # Gráficos gerados pelo notebook
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cd notebooks && jupyter nbconvert --to notebook --execute --inplace 01_eda.ipynb
+python -m pytest
+cd notebooks && jupyter nbconvert --to notebook --execute --inplace 01_eda.ipynb 02_data_preparation.ipynb 03_model_training.ipynb 04_model_evaluation.ipynb 05_explainability_fairness.ipynb
+
+# Exportar o modelo final e prever a partir de um CSV
+python -m src.models.export
+python -m src.inference.predict estudantes.csv --output resultados.json
 ```
 
 ## Estado
 
 - [x] Fase 1 — Auditoria e EDA
-- [ ] Fase 2 — Preparação dos dados (cenário B)
-- [ ] Fase 3 — Baselines e modelos
-- [ ] Fase 4 — Avaliação
-- [ ] Fase 5 — Explicabilidade e uso responsável
-- [ ] Fase 6 — Exportação e inferência
+- [x] Fase 2 — Preparação dos dados (cenário B; target binário + 3 classes complementar)
+- [x] Fase 3 — Baselines e modelos (candidato: Regressão Logística, cenário B com financeiras)
+- [x] Fase 4 — Avaliação (teste: recall 0,78, precision 0,74, PR-AUC 0,86, calibrado)
+- [x] Fase 5 — Explicabilidade e uso responsável
+- [x] Fase 6 — Exportação e inferência (modelo v1.0.0, sem atributos demográficos)
